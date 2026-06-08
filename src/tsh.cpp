@@ -235,49 +235,6 @@ void parse_input(char *cmd, list<Process *> &process_list) {
     }
 
     
-    /*
-    senetize(cmd);  // Remove newline before processing
-
-    int pipe_in_val = 0;  // Initial process has no input pipe
-    Process *currProcess = nullptr;
-
-    // Tokenize by spaces first
-    char *token = strtok(cmd, " ");
-
-    while (token != nullptr) {
-        // Check if the token contains a pipe or semicolon
-        if (strcmp(token, "|") == 0 || strcmp(token, ";") == 0) {
-            // Determine if the current process pipes its output
-            int pipe_out_val = (strcmp(token, "|") == 0) ? 1 : 0;
-
-            // Finalize and add the current process to the list
-            if (currProcess) {
-                currProcess->pipe_out = pipe_out_val;
-                currProcess->cmdTokens[currProcess->i] = nullptr;
-                process_list.push_back(currProcess);
-            }
-
-            // Prepare for the next process
-            pipe_in_val = pipe_out_val;  // Next process's input depends on current pipe_out
-            currProcess = new Process(pipe_in_val, 0);  // Default pipe_out=0 (may change later)
-        } else {
-            // Create a new process if none exists
-            if (!currProcess) {
-                currProcess = new Process(pipe_in_val, 0);
-            }
-            currProcess->add_token(token);
-        }
-
-        // Get the next token
-        token = strtok(nullptr, " ");
-    }
-
-    // Add the last process to the list
-    if (currProcess) {
-        currProcess->cmdTokens[currProcess->i] = nullptr;
-        process_list.push_back(currProcess);
-    }
-    */
     
 
 
